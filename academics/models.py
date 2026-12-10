@@ -1,5 +1,6 @@
 from django.db import models
 from accounts.models import Teacher,Student
+from django.core.validators import MinValueValidator, MaxValueValidator
 
 class Course(models.Model):
     course_title = models.CharField(max_length=150)
@@ -52,6 +53,61 @@ class Enrolment(models.Model):
     def __str__(self):
         return f"{self.student} - {self.course}"
 
+
+
+class Attendance(models.Model):
+
+    class Status(models.TextChoices):
+        PRESENT = "PRESENT", "Present"
+        ABSENT = "ABSENT", "Absent"
+        LATE = "LATE", "Late"
+
+    enrolment = models.ForeignKey(
+        Enrolment,
+        on_delete=models.PROTECT,
+        related_name="attendance_records"
+    )
+
+    attendance_date = models.DateField()
+
+    attendance_status = models.CharField(
+        max_length=10,
+        choices=Status.choices
+    )
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["enrolment", "attendance_date"],
+                name="unique_enrolment_attendance_date"
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.enrolment} - {self.attendance_date}"
+
+
+
+class Result(models.Model):
+    enrolment = models.ForeignKey(
+        Enrolment,
+        on_delete=models.PROTECT,
+        related_name="results"
+    )
+
+    assessment_name = models.CharField(max_length=100)
+
+    score = models.DecimalField(
+        max_digits=5,
+        decimal_places=2,
+        validators=[
+            MinValueValidator(0),
+            MaxValueValidator(100)
+            ]
+        )
+
+    def __str__(self):
+        return f"{self.enrolment} - {self.assessment_name}"
 
 
 
