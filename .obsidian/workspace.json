@@ -205,6 +205,11 @@
   },
   "active": "b1f50089707dcc14",
   "lastOpenFiles": [
+    "academics/__pycache__/serializers.cpython-313.pyc",
+    "academics/__pycache__/views.cpython-313.pyc",
+    "academics/__pycache__/urls.cpython-313.pyc",
+    "academics/urls.py",
+    "db.sqlite3-journal",
     "accounts/__pycache__/permissions.cpython-313.pyc",
     "accounts/__pycache__/serializers.cpython-313.pyc",
     "accounts/__pycache__/views.cpython-313.pyc",
